@@ -1,0 +1,81 @@
+/* External CSS untuk Toko Camilan Lemonilo */
+
+/* SASS-like variables */
+:root {
+    --primary-color: #2a9d8f;
+    --secondary-color: #ffd166;
+    --accent-color: #264653;
+    --light-bg: #f9f7f0;
+    --sidebar-bg: #e9f5db;
+}
+
+/* Additional styles untuk memperkaya desain */
+.hero-section {
+    background-color: var(--secondary-color);
+    padding: 40px 20px;
+    text-align: center;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+.hero-section h2 {
+    color: var(--accent-color);
+    font-size: 2.2rem;
+}
+
+/* Style untuk form (jika ada di halaman lain) */
+.contact-form {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.contact-form input, 
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.contact-form button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background-color: var(--accent-color);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .main-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+            "article"
+            "sidebar1"
+            "sidebar2"
+            "footer";
+    }
+    
+    .products-container {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .product-card {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    nav ul {
+        flex-direction: column;
+        text-align: center;
+    }
+}

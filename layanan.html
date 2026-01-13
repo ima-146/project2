@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDAM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* Body Styles */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f9f7f0 0%, #e9f5db 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(to right, #2a9d8f, #1d7874);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #ffd166;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Main Grid Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 3fr 1fr;
+            grid-template-rows: auto 1fr auto;
+            grid-template-areas: 
+                "sidebar1 article sidebar2"
+                "sidebar1 article sidebar2"
+                "footer footer footer";
+            flex: 1;
+            gap: 0;
+            min-height: calc(100vh - 80px);
+        }
+        
+        /* Sidebar Styles */
+        .sidebar {
+            padding: 2rem;
+            background-color: #e9f5db;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+        }
+        
+        .sidebar2 {
+            grid-area: sidebar1;
+            background: linear-gradient(to bottom, #2a9d8f, #1d7874);
+            color: white;
+        }
+        
+        
+        
+        .sidebar h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        .sidebar ul {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .sidebar li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 1.1rem;
+        }
+        
+        .sidebar li:last-child {
+            border-bottom: none;
+        }
+        
+        .sidebar p {
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        
+        /* Article/Content Styles */
+        article {
+            grid-area: article;
+            padding: 2.5rem;
+            background-color: white;
+            box-shadow: 0 0 15px rgba(0,0,0,0.05);
+            overflow-y: auto;
+        }
+        
+        article h2 {
+            color: #2a9d8f;
+            font-size: 2.2rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        article p {
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #444;
+        }
+        
+        article img {
+            width: 100%;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        article ul {
+            margin: 1.5rem 0;
+            padding-left: 1.5rem;
+        }
+        
+        article li {
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+        
+        /* Button Styles */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(to right, #2a9d8f, #1d7874);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-top: 1rem;
+            box-shadow: 0 4px 10px rgba(42, 157, 143, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(42, 157, 143, 0.4);
+        }
+        
+        /* Footer Styles */
+        footer {
+            grid-area: footer;
+            background: linear-gradient(to right, #264653, #1a2f38);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            color: #ffd166;
+            transform: translateY(-3px);
+        }
+        
+        /* Promo Banner */
+        .promo-banner {
+            background: linear-gradient(to right, #ffd166, #f0b23e);
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+                grid-template-areas: 
+                    "article"
+                    "sidebar1"
+                    "sidebar2"
+                    "footer";
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .logo h1 {
+                font-size: 1.8rem;
+            }
+            
+            nav ul {
+                gap: 10px;
+            }
+            
+            nav a {
+                font-size: 1rem;
+            }
+            
+            article, .sidebar {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <h1>PDAM</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Beranda</a></li>
+                    <li><a href="layanan.html"><i class="fas fa-shopping-bag"></i> layanan</a></li>
+                      <li><a href="profil.html"> profile</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content with Grid Layout -->
+    <div class="main-grid">
+        <!-- Sidebar 2 -->
+          <aside class="sidebar sidebar2">
+            <h3>Sejarah PAM JAYA</h3>
+            <h4>1843</h4>
+            <p>Untuk memenuhi kebutuhan air kota Jakarta (Batavia) oleh Pemerintah Hindia Belanda pengadaan air bersih berasal dari sumur bor/artesis</p>
+            <h4>1918-1920</h4>
+            <p>Ditemukan sumber mata air Ciburial di daerah Ciomas Bogor oleh Pemerintah Hindia Belanda dengan kapasitas 484 l/dt. Dan tahun berdirinya Gementeestaat-waterleidengen van Batavia</p>
+            <h4>1922</h4>
+            <p>Pada tanggal 23 Desember untuk pertama kalinya air yang berasal dari Ciburial Bogor dialirkan ke kota Batavia (Jakarta), dan pada tanggal tersebut dijadikan sebagai hari jadi PAM JAYA</p>
+<h4>1945-1963</h4>    
+<p>Pelayanan air minum dilaksanakan oleh Dinas Saluran Air Minum Kota Praja dibawah Kesatuan Pekerjaan Umum Kota Praja</p>       
+<h4>1977</h4>
+<p>» Tanggal 30 April 1977 PAM JAYA disyahkan berdasarkan PERDA DKI Jakarta No. 3/1977
+» Tanggal 2 November 1977 PAM JAYA dikukuhkan oleh SK Mendagri No. PEM/10/53/13350 diundangkan dalam Lembaran DKI Jakarta No. 74 tahun 1977</p>
+<h4>1997</h4>
+<p>6 Juni 1997, Penandatanganan Perjanjian Kerjasama PAM JAYA dengan 2 Mitra Swasta selama 25 tahun yaitu PT. Garuda Dipta Semesta yang saat ini menjadi PT. PAM LYONNAISE JAYA (PT. PALYJA) dan PT. Kekar Pola Airindo yang saat ini menjadi PT. THAMES PAM JAYA (PT. TPJ)</p>
+<h4>1998</h4>
+<p>1 Februari 1998, Operasional secara penuh pelayanan air minum pada wilayah usaha dilaksanakan oleh 2 Mitra Swasta</p>
+<h4>2001</h4>
+<p>Setelah melalui negosiasi Perjanjian Kerjasama direvisi dinyatakan kembali (Amended & Restated) dengan Perjanjian Kerjasama 22 Oktober 2001</p>
+<h4>2004-2005</h4>
+<p>» 24 Desember 2004 Penandatangan kesepakatan Addendum Perjanjian Kerjasama 2001 untuk Wilayah Barat (PT. PALYJA)
+» 7 Oktober 2005 Penandatangan kesepakatan Addendum Perjanjian Kerjasama 2001 untuk Wilayah Timur (PT. TPJ)</p>
+<h4>2008-2009</h4>
+<p>20 Oktober 2008 Penandatanganan kesepakatan Addendum Perjanjian Kerjasama 2001 untuk Wilayah Barat (PT. PALYJA) 8 Januari 2009 penandatanganan kesepakatan Addendum Perjanjian Kerjasama 2001 untuk Wilayah Timur (PT. AETRA)</p>  
+        </aside>
+        
+        <!-- Article/Content -->
+          <article>
+             <img src="pdam 1.png" alt="Berbagai camilan Lemonilo">
+              <h2>Layanan PDAM</h2>
+            <p>PDAM Kota Sejahtera menyediakan berbagai layanan untuk memenuhi kebutuhan air bersih Anda:</p>
+            <ul>
+                <li>Pemasangan sambungan baru</li>
+                <li>Perbaikan dan pemeliharaan pipa</li>
+                <li>Pengaduan gangguan layanan</li>
+                <li>Informasi tagihan dan pembayaran</li>
+            </ul>
+            <h2>Kapasitas dan Layanan PDAM</h2>
+            <p>Dataset ini berisi data Kapasitas dan Layanan PDAM di Indonesia berdasar Peraturan Pemerintah Nomor 122 Tahun 2015 tentang Sistem Penyediaan Air Minum menerangkan bahwa Sistem Penyediaan Air Minum (SPAM) adalah satu kesatuan sarana dan prasarana air minum. Air sebagai kebutuhan dasar hidup manusia, menjadi salah satu syarat yang harus dipenuhi dalam mewujudkan permukiman layak huni. Pemerintah bekerja sama dengan pihak-pihak terkait, yang salah satunya adalah PDAM berupaya untuk menyediakan air bersih untuk melayani kepentingan masyarakat. Tantangan yang dihadapi dalam penyediaan air minum saat ini antara lain masih rendahnya cakupan pelayanan. Rendahnya cakupan pelayanan tersebut secara operasional merupakan refleksi dari pengelolaan yang kurang efisien maupun kurangnya pendanaan untuk pengembangan sistem yang ada.</p>
+            <p>Analisa dilakukan untuk melihat cakupan pelayanan, rata-rata tingkat kehilangan air dan rasio antara kapasitas produksi dengan jumlah penduduk terlayani menurut provinsi. dimana:</p>
+            <ul>
+                <li>Cakupan pelayanan merupakan persentase jumlah penduduk terlayani terhadap penduduk di wilayah pelayanan untuk mengetahui sejauh mana PDAM mampu memberikan pelayanan terhadap wilayah pelayanan teknisnya</li>
+                <li>Rata-rata tingkat kehilangan air untuk melihat efisiensi sistem distribusi terhadap penjualan air.</li>
+                <li>Sementara rasio kapasitas produksi dengan jumlah penduduk terlayani sebagai informasi untuk mengetahui kemampuan PDAM dalam memproduksi air (l/dt) per 1000 pelanggan. Semakin tinggi nilai rasio kapasitas produksi terhadap jumlah penduduk terlayani, maka kemampuan PDAM dalam memproduksi air untuk melayani pelanggannya semakin baik dari sisi kuantitas.</li>
+            </ul>
+          <img src="air.jpg" alt="gambar">
+              <p>Hubungi kami melalui <a href="mailto:info@pdamkotasejahtera.id">info@pdamkotasejahtera.id</a> untuk pertanyaan dan bantuan.</p>
+            <h2>Kontak</h2>
+            <ul>
+                <li>Telepon: (021) 1234567</li>
+                <li>Email: info@pdamkotasejahtera.id</li>
+                <li>Alamat: Jalan Penjernihan II, Pejompongan Jakarta Pusat 10210</li>
+            </ul>
+            <a href="https://share.google/eDhGeu8puckbV9qBA" class="btn"> Baca Selengkapnya</a>
+        </article>
+        
+        <!-- Footer -->
+          <footer>
+            <div class="footer-content">
+                <p>&copy; 2025 Perusahaan Daerah Air Minum. All rights reserved.</p>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/pamjaya_dki?igsh=MXNqcGM3dWJudWVqdw=="><i class="fab fa-instagram"></i></a>
+                    <a href="https://youtube.com/@pamjaya_dki?si=3t79Si1dA85F0fag"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Simple JavaScript untuk efek interaktif
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('nav a');
+            const buttons = document.querySelectorAll('.btn');
+            
+            // Efek hover pada navigasi
+            navLinks.forEach(link => {
+                link.addEventListener('mouseenter', () => {
+                    link.style.transform = 'translateY(-3px)';
+                });
+                
+                link.addEventListener('mouseleave', () => {
+                    link.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Efek hover pada tombol
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', () => {
+                    button.style.transform = 'translateY(-3px)';
+                });
+                
+                button.addEventListener('mouseleave', () => {
+                    button.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Animasi elemen saat scroll
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Terapkan animasi pada elemen
+            const animatedElements = document.querySelectorAll('article, aside');
+            animatedElements.forEach(el => {
+                el.style.opacity = 0;
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
